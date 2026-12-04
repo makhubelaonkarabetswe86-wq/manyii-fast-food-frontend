@@ -1,0 +1,1 @@
+# manyii-fast-food-frontend
