@@ -1,367 +1,771 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#c90016">
-  <title>Manyiie's Fast Food | Fresh Kota & More</title>
-  <style>
-    :root {
-      --red: #c90016;
-      --red-dark: #8f0010;
-      --yellow: #ffd21c;
-      --ink: #171313;
-      --cream: #fff8e8;
-      --white: #fff;
-      --muted: #6c6460;
-      --shadow: 0 12px 35px rgba(35, 12, 12, .12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.55; }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-    .top-strip { background: var(--ink); color: var(--yellow); text-align: center; padding: 8px 12px; font-size: .88rem; }
-    header { background: var(--red); color: var(--white); position: sticky; top: 0; z-index: 20; box-shadow: 0 4px 18px #0002; }
-    .nav-wrap { max-width: 1150px; margin: auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 65px; height: 65px; object-fit: contain; background: white; border-radius: 50%; }
-    .brand strong { display: block; font-size: 1.12rem; line-height: 1.15; }
-    .brand small { color: var(--yellow); font-weight: 700; letter-spacing: 1px; }
-    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    nav a { font-weight: 700; }
-    nav a:hover { color: var(--yellow); }
-    .cart-button, .primary-button { border: 0; border-radius: 999px; background: var(--yellow); color: var(--ink); padding: 12px 18px; font-weight: 800; }
-    .cart-button span { background: var(--red); color: white; border-radius: 50%; padding: 2px 7px; margin-left: 5px; }
-    .hero { background: linear-gradient(120deg, #8f0010ee, #d20b20e8), url("images/hero-food.jpg") center/cover; color: white; padding: 70px 18px; }
-    .hero-inner { max-width: 1150px; margin: auto; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 28px; }
-    .hero h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.02; margin: 12px 0; }
-    .hero h1 span { color: var(--yellow); }
-    .hero p { max-width: 560px; font-size: 1.08rem; color: #fff2e7; margin-bottom: 24px; }
-    .hero-logo { width: min(100%, 360px); justify-self: center; border-radius: 24px; box-shadow: 0 18px 40px #0005; }
-    .eyebrow { color: var(--yellow); font-weight: 900; text-transform: uppercase; letter-spacing: 2px; }
-    .section { max-width: 1150px; margin: auto; padding: 52px 18px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; flex-wrap: wrap; margin-bottom: 22px; }
-    .section-heading h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
-    .section-heading p { color: var(--muted); }
-    .category-tabs { display: flex; gap: 9px; flex-wrap: wrap; margin: 18px 0 25px; }
-    .tab { border: 2px solid var(--red); color: var(--red); background: transparent; border-radius: 999px; padding: 9px 15px; font-weight: 800; }
-    .tab.active, .tab:hover { background: var(--red); color: white; }
-    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .food-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; border: 1px solid #f0e4d5; }
-    .food-photo { height: 175px; display: grid; place-items: center; background: linear-gradient(135deg, #ffe9a2, #fff4d7); color: var(--red); font-size: 4rem; overflow: hidden; }
-    .food-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .food-content { padding: 17px; display: flex; flex-direction: column; flex: 1; }
-    .food-content h3 { font-size: 1.12rem; margin-bottom: 6px; }
-    .food-content p { color: var(--muted); font-size: .92rem; flex: 1; min-height: 48px; }
-    .food-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; }
-    .price { color: var(--red); font-size: 1.25rem; font-weight: 900; }
-    .add-button { border: 0; background: var(--red); color: white; padding: 10px 13px; border-radius: 10px; font-weight: 800; }
-    .add-button:hover { background: var(--red-dark); }
-    .notice { background: #fff0c2; border-left: 5px solid var(--yellow); padding: 13px 15px; border-radius: 10px; color: #4b3510; margin: 16px 0; }
-    .about-panel { background: var(--ink); color: white; border-radius: 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
-    .about-panel h2 { color: var(--yellow); font-size: 2rem; margin-bottom: 8px; }
-    .contact-line { margin-top: 10px; font-weight: 700; }
-    .checkout-area { background: #fff; border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
-    .checkout-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 25px; }
-    .field { margin: 13px 0; }
-    .field label { display: block; font-weight: 800; margin-bottom: 6px; }
-    .field input, .field textarea { width: 100%; border: 1px solid #d8cec3; border-radius: 10px; padding: 12px; background: #fffdfa; }
-    .field textarea { min-height: 90px; resize: vertical; }
-    .choice { display: flex; align-items: center; gap: 9px; margin: 9px 0; }
-    .choice input { accent-color: var(--red); width: 18px; height: 18px; }
-    .summary { background: #fff8e8; padding: 18px; border-radius: 14px; }
-    .summary h3 { margin-bottom: 12px; }
-    .summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #eadfce; }
-    .summary-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 900; padding-top: 15px; }
-    .submit-button { width: 100%; margin-top: 16px; border: 0; border-radius: 12px; background: var(--red); color: white; padding: 14px; font-weight: 900; }
-    .submit-button:disabled { opacity: .6; cursor: wait; }
-    .empty { color: var(--muted); text-align: center; padding: 18px; }
-    footer { background: var(--ink); color: white; text-align: center; padding: 25px 15px; }
-    footer span { color: var(--yellow); font-weight: 800; }
-    .cart-backdrop { position: fixed; inset: 0; background: #0008; z-index: 40; display: none; }
-    .cart-backdrop.show { display: block; }
-    .cart-drawer { position: fixed; z-index: 41; top: 0; right: -430px; width: min(410px, 92vw); height: 100%; background: white; padding: 22px; box-shadow: -10px 0 35px #0002; transition: right .25s; overflow-y: auto; }
-    .cart-drawer.open { right: 0; }
-    .cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-    .close-cart { border: 0; background: #f2e8e0; border-radius: 50%; width: 36px; height: 36px; font-size: 1.2rem; }
-    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid #eee; padding: 13px 0; }
-    .quantity { display: flex; gap: 8px; align-items: center; margin-top: 7px; }
-    .quantity button { width: 27px; height: 27px; border: 0; border-radius: 6px; background: var(--yellow); font-weight: 900; }
-    .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 900; margin: 18px 0; }
-    @media (max-width: 800px) {
-      .hero-inner, .checkout-grid, .about-panel { grid-template-columns: 1fr; }
-      .hero-logo { width: min(72%, 260px); }
-      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      nav { order: 3; width: 100%; justify-content: center; }
-    }
-    @media (max-width: 520px) {
-      .menu-grid { grid-template-columns: 1fr; }
-      .food-photo { height: 200px; }
-      .section { padding: 38px 14px; }
-      .nav-wrap { padding: 9px 12px; }
-      .brand img { width: 52px; height: 52px; }
-      .brand strong { font-size: .98rem; }
-      .hero { padding: 48px 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c90016">
+<title>Manyiie's Fast Food | Fresh Kota & More</title>
+
+<style>
+:root {
+  --red:#c90016;
+  --red-dark:#8f0010;
+  --yellow:#ffd21c;
+  --ink:#171313;
+  --cream:#fff8e8;
+  --white:#fff;
+  --muted:#6c6460;
+  --shadow:0 12px 35px rgba(35,12,12,.12);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.55;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.top-strip {
+  background:var(--ink);
+  color:var(--yellow);
+  text-align:center;
+  padding:8px 12px;
+  font-size:.88rem;
+}
+header {
+  background:var(--red);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 4px 18px #0002;
+}
+.nav-wrap {
+  max-width:1150px;
+  margin:auto;
+  padding:10px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand {display:flex;align-items:center;gap:10px;min-width:0}
+.brand img {
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+}
+.brand strong {display:block;font-size:1.12rem;line-height:1.15}
+.brand small {color:var(--yellow);font-weight:700;letter-spacing:1px}
+nav {display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a {font-weight:700}
+nav a:hover {color:var(--yellow)}
+.cart-button,.primary-button {
+  border:0;
+  border-radius:999px;
+  background:var(--yellow);
+  color:var(--ink);
+  padding:12px 18px;
+  font-weight:800;
+}
+.cart-button span {
+  background:var(--red);
+  color:white;
+  border-radius:50%;
+  padding:2px 7px;
+  margin-left:5px;
+}
+.hero {
+  background:linear-gradient(120deg,#8f0010ee,#d20b20e8),
+  url("images/hero-food.jpg") center/cover;
+  color:white;
+  padding:70px 18px;
+}
+.hero-inner {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:28px;
+}
+.hero h1 {
+  font-size:clamp(2.3rem,6vw,4.6rem);
+  line-height:1.02;
+  margin:12px 0;
+}
+.hero h1 span {color:var(--yellow)}
+.hero p {
+  max-width:560px;
+  font-size:1.08rem;
+  color:#fff2e7;
+  margin-bottom:24px;
+}
+.hero-logo {
+  width:min(100%,360px);
+  justify-self:center;
+  border-radius:24px;
+  box-shadow:0 18px 40px #0005;
+}
+.eyebrow {
+  color:var(--yellow);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+.section {max-width:1150px;margin:auto;padding:52px 18px}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.section-heading h2 {font-size:clamp(1.7rem,4vw,2.5rem)}
+.section-heading p {color:var(--muted)}
+.category-tabs {display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 25px}
+.tab {
+  border:2px solid var(--red);
+  color:var(--red);
+  background:transparent;
+  border-radius:999px;
+  padding:9px 15px;
+  font-weight:800;
+}
+.tab.active,.tab:hover {background:var(--red);color:white}
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.food-card {
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  border:1px solid #f0e4d5;
+}
+.food-photo {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff4d7;
+    border-radius: 0;
+}
+
+.food-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.food-content {
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.food-content h3 {font-size:1.12rem;margin-bottom:6px}
+.food-content p {
+  color:var(--muted);
+  font-size:.92rem;
+  flex:1;
+  min-height:48px;
+}
+.food-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:15px;
+}
+.price {color:var(--red);font-size:1.25rem;font-weight:900}
+.add-button {
+  border:0;
+  background:var(--red);
+  color:white;
+  padding:10px 13px;
+  border-radius:10px;
+  font-weight:800;
+}
+.add-button:hover {background:var(--red-dark)}
+.notice {
+  background:#fff0c2;
+  border-left:5px solid var(--yellow);
+  padding:13px 15px;
+  border-radius:10px;
+  color:#4b3510;
+  margin:16px 0;
+}
+.about-panel {
+  background:var(--ink);
+  color:white;
+  border-radius:22px;
+  padding:28px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  align-items:center;
+}
+.about-panel h2 {color:var(--yellow);font-size:2rem;margin-bottom:8px}
+.contact-line {margin-top:10px;font-weight:700}
+.checkout-area {
+  background:white;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.checkout-grid {
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:25px;
+}
+.field {margin:13px 0}
+.field label {display:block;font-weight:800;margin-bottom:6px}
+.field input,.field textarea {
+  width:100%;
+  border:1px solid #d8cec3;
+  border-radius:10px;
+  padding:12px;
+  background:#fffdfa;
+}
+.field textarea {min-height:90px;resize:vertical}
+.choice {display:flex;align-items:center;gap:9px;margin:9px 0}
+.choice input {accent-color:var(--red);width:18px;height:18px}
+.summary {background:#fff8e8;padding:18px;border-radius:14px}
+.summary h3 {margin-bottom:12px}
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #eadfce;
+}
+.summary-total {
+  display:flex;
+  justify-content:space-between;
+  font-size:1.2rem;
+  font-weight:900;
+  padding-top:15px;
+}
+.submit-button {
+  width:100%;
+  margin-top:16px;
+  border:0;
+  border-radius:12px;
+  background:var(--red);
+  color:white;
+  padding:14px;
+  font-weight:900;
+}
+.submit-button:disabled {opacity:.6;cursor:wait}
+.empty {color:var(--muted);text-align:center;padding:18px}
+footer {
+  background:var(--ink);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+}
+footer span {color:var(--yellow);font-weight:800}
+.cart-backdrop {
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:40;
+  display:none;
+}
+.cart-backdrop.show {display:block}
+.cart-drawer {
+  position:fixed;
+  z-index:41;
+  top:0;
+  right:-430px;
+  width:min(410px,92vw);
+  height:100%;
+  background:white;
+  padding:22px;
+  box-shadow:-10px 0 35px #0002;
+  transition:right .25s;
+  overflow-y:auto;
+}
+.cart-drawer.open {right:0}
+.cart-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+.close-cart {
+  border:0;
+  background:#f2e8e0;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:1.2rem;
+}
+.cart-item {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  border-bottom:1px solid #eee;
+  padding:13px 0;
+}
+.quantity {display:flex;gap:8px;align-items:center;margin-top:7px}
+.quantity button {
+  width:27px;
+  height:27px;
+  border:0;
+  border-radius:6px;
+  background:var(--yellow);
+  font-weight:900;
+}
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  font-size:1.2rem;
+  font-weight:900;
+  margin:18px 0;
+}
+@media(max-width:800px) {
+  .hero-inner,.checkout-grid,.about-panel {grid-template-columns:1fr}
+  .hero-logo {width:min(72%,260px)}
+  .menu-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav {order:3;width:100%;justify-content:center}
+}
+@media(max-width:520px) {
+  .menu-grid {grid-template-columns:1fr}
+  .food-photo {height:200px}
+  .section {padding:38px 14px}
+  .nav-wrap {padding:9px 12px}
+  .brand img {width:52px;height:52px}
+  .brand strong {font-size:.98rem}
+  .hero {padding:48px 16px}
+}
+</style>
 </head>
+
 <body>
-  <div class="top-strip">Kotas • Meals • Chips | Call us: 069 974 4994</div>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#home">
-        <!-- Put your logo file at frontend/images/manyiie-logo.png -->
-        <img src="images/manyiie-logo.png" alt="Manyiie's Fast Food logo">
-        <span><strong>Manyiie's Fast Food</strong><small>GOOD FOOD, GOOD MOOD</small></span>
-      </a>
-      <nav>
-        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a>
-      </nav>
-      <button class="cart-button" type="button" onclick="toggleCart()">Cart <span id="cart-count">0</span></button>
+
+<div class="top-strip">Kotas • Meals • Chips | Call us: 069 974 4994</div>
+
+<header>
+<div class="nav-wrap">
+  <a class="brand" href="#home">
+    <img src="images/manyiie-logo.png" alt="Manyiie's Fast Food logo">
+    <span>
+      <strong>Manyiie's Fast Food</strong>
+      <small>GOOD FOOD, GOOD MOOD</small>
+    </span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="cart-button" type="button" onclick="toggleCart()">
+    Cart <span id="cart-count">0</span>
+  </button>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Welcome to Manyiie's</div>
+      <h1>Big flavour.<br><span>Proper Kota.</span></h1>
+      <p>Choose your favourite Kota, meal or chips. Add your items to the cart and place an order for delivery or collection.</p>
+      <a class="primary-button" href="#menu">Explore the menu</a>
     </div>
-  </header>
+    <img class="hero-logo" src="images/manyiie-logo.png" alt="Manyiie's Fast Food logo">
+  </div>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div>
-          <div class="eyebrow">Welcome to Manyiie's</div>
-          <h1>Big flavour.<br><span>Proper Kota.</span></h1>
-          <p>Choose your favourite Kota, meal or chips. Add your items to the cart and place an order for delivery or collection.</p>
-          <a class="primary-button" href="#menu">Explore the menu</a>
+<section class="section" id="menu">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow" style="color:var(--red)">Our menu</div>
+      <h2>Choose your favourite</h2>
+      <p>Menu names, ingredients and prices from the supplied menu.</p>
+    </div>
+  </div>
+
+  <div class="category-tabs" id="category-tabs">
+    <button class="tab active" data-category="all">All items</button>
+    <button class="tab" data-category="kota">Kotas</button>
+    <button class="tab" data-category="meal">Meals</button>
+    <button class="tab" data-category="chips">Chips</button>
+  </div>
+
+  <div class="notice">Real food pictures are being added. Images not uploaded yet will show a temporary icon.</div>
+  <img src="images/dikuku-bester.jpg"
+     style="width:250px;height:180px;object-fit:cover;">
+  <div class="menu-grid" id="menu-grid"></div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-panel">
+    <div>
+      <div class="eyebrow">About us</div>
+      <h2>Made for your cravings.</h2>
+      <p>Welcome to Manyiie's Fast Food. Explore our Kota menu, meals and chips, then place your order online.</p>
+    </div>
+    <div>
+      <h3>Fresh choices. Big portions.</h3>
+      <p>Choose collection or home delivery when checking out. Delivery arrangements and any delivery fee will be confirmed by the restaurant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="checkout">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow" style="color:var(--red)">Place an order</div>
+      <h2>Checkout</h2>
+      <p>Enter your details and choose how you want your order.</p>
+    </div>
+  </div>
+
+  <div class="checkout-area">
+    <div class="checkout-grid">
+      <form id="checkout-form">
+        <div class="field">
+          <label for="customer-name">Your name</label>
+          <input id="customer-name" name="customer_name" required maxlength="80" autocomplete="name">
         </div>
-        <img class="hero-logo" src="images/manyiie-logo.png" alt="Manyiie's Fast Food logo">
-      </div>
-    </section>
 
-    <section class="section" id="menu">
-      <div class="section-heading">
-        <div><div class="eyebrow" style="color:var(--red)">Our menu</div><h2>Choose your favourite</h2><p>Menu names, ingredients and prices from the supplied menu.</p></div>
-      </div>
-      <div class="category-tabs" id="category-tabs">
-        <button class="tab active" data-category="all">All items</button>
-        <button class="tab" data-category="kota">Kotas</button>
-        <button class="tab" data-category="meal">Meals</button>
-        <button class="tab" data-category="chips">Chips</button>
-      </div>
-      <div class="notice">Food photos are placeholders for now. Replace them with Manyiie's actual food pictures when you have them.</div>
-      <div class="menu-grid" id="menu-grid"></div>
-    </section>
+        <div class="field">
+          <label for="customer-phone">Phone number</label>
+          <input id="customer-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="e.g. 071 234 5678">
+        </div>
 
-    <section class="section" id="about">
-      <div class="about-panel">
-        <div><div class="eyebrow">About us</div><h2>Made for your cravings.</h2><p>Welcome to Manyiie's Fast Food. Explore our Kota menu, meals and chips, then place your order online.</p></div>
-        <div><h3>Fresh choices. Big portions.</h3><p>Choose collection or home delivery when checking out. Delivery arrangements and any delivery fee will be confirmed by the restaurant.</p></div>
-      </div>
-    </section>
+        <h3>Order method</h3>
+        <label class="choice"><input type="radio" name="order-method" value="delivery"> Home delivery</label>
+        <label class="choice"><input type="radio" name="order-method" value="collection" checked> Collection</label>
 
-    <section class="section" id="checkout">
-      <div class="section-heading"><div><div class="eyebrow" style="color:var(--red)">Place an order</div><h2>Checkout</h2><p>Enter your details and choose how you want your order.</p></div></div>
-      <div class="checkout-area">
-        <div class="checkout-grid">
-          <form id="checkout-form">
-            <div class="field"><label for="customer-name">Your name</label><input id="customer-name" name="customer_name" required maxlength="80" autocomplete="name"></div>
-            <div class="field"><label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="e.g. 071 234 5678"></div>
-            <h3>Order method</h3>
-            <label class="choice"><input type="radio" name="order-method" value="delivery"> Home delivery</label>
-            <label class="choice"><input type="radio" name="order-method" value="collection" checked> Collection</label>
-            <div class="field" id="address-container" hidden><label for="delivery-address">Delivery address</label><textarea id="delivery-address" name="address" maxlength="300" placeholder="Enter your delivery address"></textarea></div>
-            <h3 style="margin-top:18px">Payment method</h3>
-            <label class="choice"><input type="radio" name="payment-method" value="cash" checked> Pay cash when your order arrives / at collection</label>
-            <p class="notice">Online card payments are not active yet. We will add a secure payment gateway after the restaurant's payment account is ready.</p>
-            <button class="submit-button" id="submit-order" type="submit">Place order</button>
-            <p id="form-message" role="status" style="margin-top:12px"></p>
-          </form>
-          <div class="summary">
-            <h3>Your order summary</h3>
-            <div id="checkout-items"><p class="empty">Your cart is empty.</p></div>
-            <div class="summary-total"><span>Total</span><span id="checkout-total">R0.00</span></div>
-          </div>
+        <div class="field" id="address-container" hidden>
+          <label for="delivery-address">Delivery address</label>
+          <textarea id="delivery-address" name="address" maxlength="300" placeholder="Enter your delivery address"></textarea>
+        </div>
+
+        <h3 style="margin-top:18px">Payment method</h3>
+        <label class="choice">
+          <input type="radio" name="payment-method" value="cash" checked>
+          Pay cash when your order arrives / at collection
+        </label>
+
+        <p class="notice">Online card payments are not active yet. A secure payment gateway will be added after the restaurant's payment account is ready.</p>
+
+        <button class="submit-button" id="submit-order" type="submit">Place order</button>
+        <p id="form-message" role="status" style="margin-top:12px"></p>
+      </form>
+
+      <div class="summary">
+        <h3>Your order summary</h3>
+        <div id="checkout-items"><p class="empty">Your cart is empty.</p></div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="checkout-total">R0.00</span>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="contact">
-      <div class="section-heading"><div><div class="eyebrow" style="color:var(--red)">Get in touch</div><h2>Contact Manyiie's</h2><p>Call the restaurant about delivery areas, availability or your order.</p><p class="contact-line">Phone: <a href="tel:0699744994">069 974 4994</a></p><p class="contact-line"><a href="https://wa.me/27699744994" target="_blank" rel="noopener">Chat to us on WhatsApp</a></p></div></div>
-    </section>
-  </main>
+<section class="section" id="contact">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow" style="color:var(--red)">Get in touch</div>
+      <h2>Contact Manyiie's</h2>
+      <p>Call the restaurant about delivery areas, availability or your order.</p>
+      <p class="contact-line">Phone: <a href="tel:0699744994">069 974 4994</a></p>
+      <p class="contact-line">
+        <a href="https://wa.me/27699744994" target="_blank" rel="noopener">Chat to us on WhatsApp</a>
+      </p>
+    </div>
+  </div>
+</section>
 
-  <footer>© <span id="year"></span> <span>Manyiie's Fast Food</span>. All rights reserved.</footer>
+</main>
 
-  <div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
-    <div class="cart-head"><h2>Your cart</h2><button class="close-cart" type="button" onclick="toggleCart()" aria-label="Close cart">×</button></div>
-    <div id="cart-items"><p class="empty">Your cart is empty.</p></div>
-    <div class="cart-total"><span>Total</span><span id="cart-total">R0.00</span></div>
-    <button class="submit-button" type="button" onclick="goToCheckout()">Continue to checkout</button>
-  </aside>
+<footer>© <span id="year"></span> <span>Manyiie's Fast Food</span>. All rights reserved.</footer>
 
-  <script>
-    // IMPORTANT: This must match the public URL shown in your Render dashboard.
-    const API_URL = "https://manyii-fast-food-backend.onrender.com";
+<div class="cart-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
 
-    // The IDs and prices here must match the backend MENU in backend/app.py.
-    const MENU = [
-      {id:"dikuku-bester", name:"Dikuku Bester", category:"kota", price:21, description:"Toasted bread, atchaar or chakalaka, cucumber and lettuce.", emoji:"🥪"},
-      {id:"sizwe-nineteen", name:"Sizwe Nineteen", category:"kota", price:26, description:"Toasted bread, special garlic, cheese, egg and mince.", emoji:"🥪"},
-      {id:"tazer-bouy", name:"Tazer Bouy", category:"kota", price:28, description:"Toasted bread, special garlic, cheese/egg, Vienna and mince.", emoji:"🥪"},
-      {id:"tsekeleke", name:"Tsekeleke", category:"kota", price:30, description:"Toasted bread, special garlic, burger, cheese and mince.", emoji:"🥪"},
-      {id:"dedrick", name:"Dedrick", category:"kota", price:32, description:"Toasted bread, special garlic, Russian, cheese/egg and mince.", emoji:"🥪"},
-      {id:"kopano-the-future", name:"Kopano the Future", category:"kota", price:34, description:"Toasted bread, special garlic, cheese, egg, Vienna and mince.", emoji:"🥪"},
-      {id:"black-cat-girl", name:"Black Cat Girl", category:"kota", price:37, description:"Toasted bread, special garlic, egg, cheese, Russian, burger and mince.", emoji:"🥪"},
-      {id:"sosh-vlogs", name:"Sosh Vlogs", category:"kota", price:40, description:"Toasted bread, special garlic, egg, cheese, Russian, burger, Vienna and mince.", emoji:"🥪"},
-      {id:"andile-ngidi", name:"Andile Ngidi", category:"kota", price:45, description:"Toasted bread, special garlic, egg, cheese, burger, wors and mince.", emoji:"🥪"},
-      {id:"manyiie-the-president", name:"Manyiie the President", category:"kota", price:55, description:"Toasted bread, special garlic, egg, cheese, burger, steak, wors, Russian and mince.", emoji:"🥪"},
-      {id:"steak-wors-chips-salad", name:"Steak, Wors, Chips & Salad", category:"meal", price:65, description:"Steak, wors, chips and salad.", emoji:"🍽️"},
-      {id:"steak-chips-salad", name:"Steak, Chips & Salad", category:"meal", price:55, description:"Steak, chips and salad.", emoji:"🍽️"},
-      {id:"three-wings-chips-salad", name:"3 Wings, Chips & Salad", category:"meal", price:45, description:"Three wings served with chips and salad.", emoji:"🍗"},
-      {id:"small-chips", name:"Small Chips", category:"chips", price:20, description:"Small portion of chips.", emoji:"🍟"},
-      {id:"medium-chips", name:"Medium Chips", category:"chips", price:30, description:"Medium portion of chips.", emoji:"🍟"},
-      {id:"large-chips", name:"Large Chips", category:"chips", price:50, description:"Large portion of chips.", emoji:"🍟"}
-    ];
+<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h2>Your cart</h2>
+    <button class="close-cart" type="button" onclick="toggleCart()" aria-label="Close cart">×</button>
+  </div>
+  <div id="cart-items"><p class="empty">Your cart is empty.</p></div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span id="cart-total">R0.00</span>
+  </div>
+  <button class="submit-button" type="button" onclick="goToCheckout()">Continue to checkout</button>
+</aside>
 
-    let cart = [];
-    const money = amount => "R" + Number(amount).toFixed(2);
-    const menuGrid = document.getElementById("menu-grid");
+<script>
+// Your existing Render backend
+const API_URL = "https://manyii-fast-food-backend.onrender.com";
 
-    function renderMenu(category = "all") {
-      menuGrid.innerHTML = "";
-      MENU.filter(item => category === "all" || item.category === category).forEach(item => {
-        const card = document.createElement("article");
-        card.className = "food-card";
-        card.innerHTML = `
-          <div class="food-photo" aria-label="Food photo placeholder">${item.emoji}</div>
-          <div class="food-content">
-            <h3>${item.name}</h3>
-            <p>${item.description}</p>
-            <div class="food-bottom"><span class="price">${money(item.price)}</span>
-            <button class="add-button" type="button" data-add="${item.id}">Add to cart</button></div>
-          </div>`;
-        menuGrid.appendChild(card);
-      });
-      menuGrid.querySelectorAll("[data-add]").forEach(button => {
-        button.addEventListener("click", () => addToCart(button.dataset.add));
-      });
-    }
+// Menu and image filenames
+const MENU = [
+  {id:"dikuku-bester",name:"Dikuku Bester",category:"kota",price:21,description:"Toasted bread, atchaar or chakalaka, cucumber and lettuce.",emoji:"🥪",image:"images/dikuku-bester.jpg"},
+  {id:"sizwe-nineteen",name:"Sizwe Nineteen",category:"kota",price:26,description:"Toasted bread, special garlic, cheese, egg and mince.",emoji:"🥪",image:"images/tsekeleke1.jpg"},
+  {id:"tazer-bouy",name:"Tazer Bouy",category:"kota",price:28,description:"Toasted bread, special garlic, cheese/egg, Vienna and mince.",emoji:"🥪",image:"images/tazer-bouy.jpg"},
+  {id:"tsekeleke",name:"Tsekeleke",category:"kota",price:30,description:"Toasted bread, special garlic, burger, cheese and mince.",emoji:"🥪",image:"images/tsekeleke.jpg"},
+  {id:"dedrick",name:"Dedrick",category:"kota",price:32,description:"Toasted bread, special garlic, Russian, cheese/egg and mince.",emoji:"🥪",image:"images/dedrick.jpg"},
+  {id:"kopano-the-future",name:"Kopano the Future",category:"kota",price:34,description:"Toasted bread, special garlic, cheese, egg, Vienna and mince.",emoji:"🥪",image:"images/kopano-the-future.jpg"},
+  {id:"black-cat-girl",name:"Black Cat Girl",category:"kota",price:37,description:"Toasted bread, special garlic, egg, cheese, Russian, burger and mince.",emoji:"🥪",image:"images/dedrick1.jpg"},
+  {id:"sosh-vlogs",name:"Sosh Vlogs",category:"kota",price:40,description:"Toasted bread, special garlic, egg, cheese, Russian, burger, Vienna and mince.",emoji:"🥪",image:"images/sosh-vlogs.jpg"},
+  {id:"andile-ngidi",name:"Andile Ngidi",category:"kota",price:45,description:"Toasted bread, special garlic, egg, cheese, burger, wors and mince.",emoji:"🥪",image:"images/andile-ngidi.jpg"},
+  {id:"manyiie-the-president",name:"Manyiie the President",category:"kota",price:55,description:"Toasted bread, special garlic, egg, cheese, burger, steak, wors, Russian and mince.",emoji:"🥪",image:"images/manyiie-president.jpg"},
+  {id:"steak-wors-chips-salad",name:"Steak, Wors, Chips & Salad",category:"meal",price:65,description:"Steak, wors, chips and salad.",emoji:"🍽️",image:"images/steak-wors-chips.jpg"},
+  {id:"steak-chips-salad",name:"Steak, Chips & Salad",category:"meal",price:55,description:"Steak, chips and salad.",emoji:"🍽️",image:"images/steak-chips.jpg"},
+  {id:"three-wings-chips-salad",name:"3 Wings, Chips & Salad",category:"meal",price:45,description:"Three wings served with chips and salad.",emoji:"🍗",image:"images/wings-chips.jpg"},
+  {id:"small-chips",name:"Small Chips",category:"chips",price:20,description:"Small portion of chips.",emoji:"🍟",image:"images/chips-small.jpg"},
+  {id:"medium-chips",name:"Medium Chips",category:"chips",price:30,description:"Medium portion of chips.",emoji:"🍟",image:"images/chips-medium.jpg"},
+  {id:"large-chips",name:"Large Chips",category:"chips",price:50,description:"Large portion of chips.",emoji:"🍟",image:"images/chips-large.jpg"}
+];
 
-    document.getElementById("category-tabs").addEventListener("click", event => {
-      const button = event.target.closest("[data-category]");
-      if (!button) return;
-      document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
-      button.classList.add("active");
-      renderMenu(button.dataset.category);
+let cart = [];
+
+const money = amount => "R" + Number(amount).toFixed(2);
+const menuGrid = document.getElementById("menu-grid");
+
+function renderMenu(category="all") {
+  menuGrid.innerHTML = "";
+
+  MENU.filter(item => category==="all" || item.category===category).forEach(item => {
+    const card = document.createElement("article");
+    card.className = "food-card";
+
+    const photo = document.createElement("div");
+photo.className = "food-photo";
+
+photo.innerHTML = `
+  <img
+    src="${item.image}"
+    alt="${item.name}"
+    style="width:100%;height:100%;object-fit:cover;"
+  >
+`;
+
+    card.innerHTML = `
+      <div class="food-content">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <div class="food-bottom">
+          <span class="price">${money(item.price)}</span>
+          <button class="add-button" type="button" data-add="${item.id}">Add to cart</button>
+        </div>
+      </div>
+    `;
+
+    card.prepend(photo);
+    menuGrid.appendChild(card);
+  });
+
+  menuGrid.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => addToCart(button.dataset.add));
+  });
+}
+
+document.getElementById("category-tabs").addEventListener("click",event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+  button.classList.add("active");
+  renderMenu(button.dataset.category);
+});
+
+function addToCart(id) {
+  const item = MENU.find(product => product.id===id);
+  if (!item) return;
+
+  const existing = cart.find(cartItem => cartItem.id===id);
+
+  if (existing) existing.quantity++;
+  else cart.push({id:item.id,name:item.name,price:item.price,quantity:1});
+
+  updateCart();
+}
+
+function changeQuantity(id,change) {
+  const item = cart.find(product => product.id===id);
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity<=0) {
+    cart = cart.filter(product => product.id!==id);
+  }
+
+  updateCart();
+}
+
+function getTotal() {
+  return cart.reduce((sum,item) => sum+item.price*item.quantity,0);
+}
+
+function cartMarkup() {
+  if (!cart.length) return '<p class="empty">Your cart is empty.</p>';
+
+  return cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong>
+        <div>${money(item.price)} each</div>
+        <div class="quantity">
+          <button type="button" data-change="-1" data-id="${item.id}">−</button>
+          <span>${item.quantity}</span>
+          <button type="button" data-change="1" data-id="${item.id}">+</button>
+        </div>
+      </div>
+      <strong>${money(item.price*item.quantity)}</strong>
+    </div>
+  `).join("");
+}
+
+function updateCart() {
+  document.getElementById("cart-count").textContent =
+    cart.reduce((sum,item) => sum+item.quantity,0);
+
+  document.getElementById("cart-items").innerHTML = cartMarkup();
+
+  document.getElementById("cart-total").textContent = money(getTotal());
+
+  document.getElementById("checkout-items").innerHTML = cart.length
+    ? cart.map(item => `
+        <div class="summary-row">
+          <span>${item.name} × ${item.quantity}</span>
+          <strong>${money(item.price*item.quantity)}</strong>
+        </div>
+      `).join("")
+    : '<p class="empty">Your cart is empty.</p>';
+
+  document.getElementById("checkout-total").textContent = money(getTotal());
+
+  document.querySelectorAll("[data-change]").forEach(button => {
+    button.addEventListener("click",() => {
+      changeQuantity(button.dataset.id,Number(button.dataset.change));
+    });
+  });
+}
+
+function toggleCart() {
+  document.getElementById("cart-drawer").classList.toggle("open");
+  document.getElementById("cart-backdrop").classList.toggle("show");
+}
+
+function goToCheckout() {
+  document.getElementById("cart-drawer").classList.remove("open");
+  document.getElementById("cart-backdrop").classList.remove("show");
+  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+// Delivery and collection
+const orderMethodInputs = document.querySelectorAll('input[name="order-method"]');
+const addressContainer = document.getElementById("address-container");
+const deliveryAddress = document.getElementById("delivery-address");
+
+orderMethodInputs.forEach(input => {
+  input.addEventListener("change",() => {
+    const delivery = document.querySelector('input[name="order-method"]:checked').value==="delivery";
+    addressContainer.hidden = !delivery;
+    deliveryAddress.required = delivery;
+  });
+});
+
+// Submit order to backend
+document.getElementById("checkout-form").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  const message = document.getElementById("form-message");
+  const submitButton = document.getElementById("submit-order");
+
+  if (!cart.length) {
+    message.textContent = "Please add at least one item to your cart.";
+    return;
+  }
+
+  const orderMethod = document.querySelector('input[name="order-method"]:checked').value;
+  const address = deliveryAddress.value.trim();
+
+  if (orderMethod==="delivery" && !address) {
+    message.textContent = "Please enter your delivery address.";
+    return;
+  }
+
+  const orderData = {
+    customer_name:document.getElementById("customer-name").value.trim(),
+    phone:document.getElementById("customer-phone").value.trim(),
+    order_type:orderMethod,
+    address:address,
+    payment_method:"cash",
+    items:cart.map(item => ({id:item.id,quantity:item.quantity}))
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending order...";
+  message.textContent = "Connecting to the restaurant. Please wait.";
+
+  try {
+    const response = await fetch(`${API_URL}/orders`,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(orderData)
     });
 
-    function addToCart(id) {
-      const item = MENU.find(product => product.id === id);
-      if (!item) return;
-      const existing = cart.find(cartItem => cartItem.id === id);
-      if (existing) existing.quantity += 1;
-      else cart.push({id:item.id, name:item.name, price:item.price, quantity:1});
-      updateCart();
-    }
-    function changeQuantity(id, change) {
-      const item = cart.find(product => product.id === id);
-      if (!item) return;
-      item.quantity += change;
-      if (item.quantity <= 0) cart = cart.filter(product => product.id !== id);
-      updateCart();
-    }
-    function getTotal() { return cart.reduce((sum, item) => sum + item.price * item.quantity, 0); }
-    function cartMarkup() {
-      if (!cart.length) return '<p class="empty">Your cart is empty.</p>';
-      return cart.map(item => `
-        <div class="cart-item">
-          <div><strong>${item.name}</strong><div>${money(item.price)} each</div>
-            <div class="quantity">
-              <button type="button" data-change="-1" data-id="${item.id}">−</button>
-              <span>${item.quantity}</span>
-              <button type="button" data-change="1" data-id="${item.id}">+</button>
-            </div>
-          </div>
-          <strong>${money(item.price * item.quantity)}</strong>
-        </div>`).join("");
-    }
-    function updateCart() {
-      document.getElementById("cart-count").textContent = cart.reduce((sum,item) => sum + item.quantity, 0);
-      document.getElementById("cart-items").innerHTML = cartMarkup();
-      document.getElementById("cart-total").textContent = money(getTotal());
-      document.getElementById("checkout-items").innerHTML = cart.length
-        ? cart.map(item => `<div class="summary-row"><span>${item.name} × ${item.quantity}</span><strong>${money(item.price * item.quantity)}</strong></div>`).join("")
-        : '<p class="empty">Your cart is empty.</p>';
-      document.getElementById("checkout-total").textContent = money(getTotal());
-      document.querySelectorAll("[data-change]").forEach(button => {
-        button.addEventListener("click", () => changeQuantity(button.dataset.id, Number(button.dataset.change)));
-      });
-    }
-    function toggleCart() {
-      document.getElementById("cart-drawer").classList.toggle("open");
-      document.getElementById("cart-backdrop").classList.toggle("show");
-    }
-    function goToCheckout() {
-      document.getElementById("cart-drawer").classList.remove("open");
-      document.getElementById("cart-backdrop").classList.remove("show");
-      document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Could not submit your order.");
     }
 
-    const orderMethodInputs = document.querySelectorAll('input[name="order-method"]');
-    const addressContainer = document.getElementById("address-container");
-    const deliveryAddress = document.getElementById("delivery-address");
-    orderMethodInputs.forEach(input => input.addEventListener("change", () => {
-      const delivery = document.querySelector('input[name="order-method"]:checked').value === "delivery";
-      addressContainer.hidden = !delivery;
-      deliveryAddress.required = delivery;
-    }));
+    message.textContent =
+      `ORDER RECEIVED! Order number: ${result.order_id}. Total: ${money(result.total)}. Status: ${result.status}. Please contact the restaurant to confirm delivery/collection arrangements.`;
 
-    document.getElementById("checkout-form").addEventListener("submit", async event => {
-      event.preventDefault();
-      const message = document.getElementById("form-message");
-      const submitButton = document.getElementById("submit-order");
-      if (!cart.length) { message.textContent = "Please add at least one item to your cart."; return; }
-
-      const orderMethod = document.querySelector('input[name="order-method"]:checked').value;
-      const address = deliveryAddress.value.trim();
-      if (orderMethod === "delivery" && !address) { message.textContent = "Please enter your delivery address."; return; }
-
-      const orderData = {
-        customer_name: document.getElementById("customer-name").value.trim(),
-        phone: document.getElementById("customer-phone").value.trim(),
-        order_type: orderMethod,
-        address: address,
-        payment_method: "cash",
-        items: cart.map(item => ({id:item.id, quantity:item.quantity}))
-      };
-
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending order...";
-      message.textContent = "Connecting to the restaurant. Render may take a little time to wake up.";
-      try {
-        const response = await fetch(`${API_URL}/orders`, {
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify(orderData)
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Could not submit your order.");
-        message.textContent = `ORDER RECEIVED! Order number: ${result.order_id}. Total: ${money(result.total)}. Status: ${result.status}. Please contact the restaurant to confirm delivery/collection arrangements.`;
-        cart = [];
-        updateCart();
-        event.target.reset();
-        addressContainer.hidden = true;
-        deliveryAddress.required = false;
-      } catch (error) {
-        message.textContent = `Order error: ${error.message}. Check your internet connection and try again.`;
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Place order";
-      }
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    renderMenu();
+    cart = [];
     updateCart();
-  </script>
+    event.target.reset();
+    addressContainer.hidden = true;
+    deliveryAddress.required = false;
+
+  } catch(error) {
+    message.textContent = `Order error: ${error.message}. Check your internet connection and try again.`;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Place order";
+  }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderMenu();
+updateCart();
+</script>
+
 </body>
 </html>
+
